@@ -21,7 +21,7 @@ async function iniciarAplicacao() {
   const documentoSwagger = SwaggerModule.createDocument(aplicativo, configuracaoSwagger);
   SwaggerModule.setup('api/docs', aplicativo, documentoSwagger);
 
-  await aplicativo.listen(3000, '0.0.0.0');
+  await aplicativo.listen(process.env.PORT || 3000, '0.0.0.0');
 }
 
 iniciarAplicacao();
