@@ -8,6 +8,13 @@
 
 Aplicação full stack para gerenciamento pessoal de tarefas em um quadro Kanban. Cada usuário possui conta própria, tarefas isoladas, comentários e preferências de visualização, com autenticação JWT e persistência em PostgreSQL.
 
+## Demonstração
+
+- **Aplicação:** https://mini-kanban-three.vercel.app
+- **Documentação da API (Swagger):** https://mini-kanban-rrdz.onrender.com/api/docs
+
+> A API está hospedada no plano gratuito do Render; caso esteja hibernando por inatividade, a primeira requisição pode levar cerca de 30 a 50 segundos para responder.
+
 ## Funcionalidades
 
 - Cadastro, login e logout de usuários com JWT
