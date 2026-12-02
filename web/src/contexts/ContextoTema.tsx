@@ -11,8 +11,15 @@ const CHAVE_TEMA = 'mini-kanban-theme';
 const ContextoTema = createContext<ContextoTemaValor | undefined>(undefined);
 
 function obterTemaSalvo(): Tema {
-  const temaSalvo = localStorage.getItem(CHAVE_TEMA);
-  return temaSalvo === 'dark' ? 'dark' : 'light';
+  try {
+    if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') {
+      return 'light';
+    }
+    const temaSalvo = localStorage.getItem(CHAVE_TEMA);
+    return temaSalvo === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
 }
 
 export function ProvedorTema({ children }: { children: ReactNode }) {
@@ -25,7 +32,13 @@ export function ProvedorTema({ children }: { children: ReactNode }) {
   }, [tema]);
 
   const definirTema = (novoTema: Tema) => {
-    localStorage.setItem(CHAVE_TEMA, novoTema);
+    try {
+      if (typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') {
+        localStorage.setItem(CHAVE_TEMA, novoTema);
+      }
+    } catch {
+      // Ignora erro quando localStorage não está disponível
+    }
     setTema(novoTema);
   };
 
