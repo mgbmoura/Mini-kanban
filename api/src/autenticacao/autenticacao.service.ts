@@ -61,14 +61,14 @@ export class AutenticacaoService {
     const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
     const expiraEm = new Date(Date.now() + 60 * 60 * 1000);
 
-    await this.usuariosService.salvarTokenRedefinicao(dados.email, tokenHash, expiraEm);
+    await this.usuariosService.salvarTokenRedefinicao(usuario.email, tokenHash, expiraEm);
 
-    const frontendUrl = this.configuracao.getOrThrow<string>('FRONTEND_URL');
+    const frontendUrl = this.configuracao.getOrThrow<string>('FRONTEND_URL').replace(/\/$/, '');
     const link = `${frontendUrl}/reset-password?token=${token}`;
 
     try {
       await this.emailService.enviarRedefinicaoSenha({
-        email: dados.email,
+        email: usuario.email,
         nome: usuario.name,
         link,
       });

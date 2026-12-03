@@ -7,7 +7,18 @@ async function iniciarAplicacao() {
   const aplicativo = await NestFactory.create(AppModule);
 
   aplicativo.enableShutdownHooks();
-  aplicativo.enableCors();
+
+  const origensPermitidas = (
+    process.env.FRONTEND_URL ?? 'http://localhost:5173,http://localhost:8080'
+  )
+    .split(',')
+    .map((origem) => origem.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+
+  aplicativo.enableCors({
+    origin: origensPermitidas,
+    credentials: true,
+  });
 
   aplicativo.setGlobalPrefix('api');
   aplicativo.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));

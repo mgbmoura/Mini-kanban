@@ -11,7 +11,8 @@ export class UsuariosService {
   constructor(private readonly prisma: PrismaService) {}
 
   async criar(dados: CriarUsuarioDto) {
-    const usuarioExistente = await this.prisma.user.findUnique({ where: { email: dados.email } });
+    const email = this.normalizarEmail(dados.email);
+    const usuarioExistente = await this.prisma.user.findUnique({ where: { email } });
 
     if (usuarioExistente) {
       throw new ConflictException('Este e-mail já está em uso.');
@@ -21,10 +22,10 @@ export class UsuariosService {
 
     const usuario = await this.prisma.user.create({
       data: {
-        name: dados.name,
-        email: dados.email,
+        name: dados.name.trim(),
+        email,
         password: senhaCriptografada,
-        avatarUrl: this.gerarUrlGravatar(dados.email),
+        avatarUrl: this.gerarUrlGravatar(email),
       },
     });
 
@@ -42,7 +43,7 @@ export class UsuariosService {
   }
 
   buscarPorEmail(email: string) {
-    return this.prisma.user.findUnique({ where: { email } });
+    return this.prisma.user.findUnique({ where: { email: this.normalizarEmail(email) } });
   }
 
   async atualizar(id: string, dados: AtualizarUsuarioDto) {
@@ -56,7 +57,7 @@ export class UsuariosService {
 
   salvarTokenRedefinicao(email: string, token: string, expiraEm: Date) {
     return this.prisma.user.update({
-      where: { email },
+      where: { email: this.normalizarEmail(email) },
       data: {
         passwordResetToken: token,
         passwordResetExpires: expiraEm,
@@ -86,9 +87,12 @@ export class UsuariosService {
     });
   }
 
+  private normalizarEmail(email: string) {
+    return email.trim().toLowerCase();
+  }
+
   private gerarUrlGravatar(email: string) {
-    const emailNormalizado = email.trim().toLowerCase();
-    const hash = crypto.createHash('md5').update(emailNormalizado).digest('hex');
+    const hash = crypto.createHash('md5').update(this.normalizarEmail(email)).digest('hex');
     return `https://www.gravatar.com/avatar/${hash}?d=retro`;
   }
 
