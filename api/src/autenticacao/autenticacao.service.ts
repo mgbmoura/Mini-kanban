@@ -1,9 +1,9 @@
-import { MailerService } from '@nestjs-modules/mailer';
 import { BadRequestException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import * as crypto from 'crypto';
+import { EmailService } from '../email/email.service';
 import { UsuariosService } from '../usuarios/usuarios.service';
 import { EntrarDto } from './dto/entrar.dto';
 import { EsqueciSenhaDto } from './dto/esqueci-senha.dto';
@@ -16,7 +16,7 @@ export class AutenticacaoService {
   constructor(
     private readonly usuariosService: UsuariosService,
     private readonly jwtService: JwtService,
-    private readonly mailerService: MailerService,
+    private readonly emailService: EmailService,
     private readonly configuracao: ConfigService,
   ) {}
 
@@ -67,11 +67,10 @@ export class AutenticacaoService {
     const link = `${frontendUrl}/reset-password?token=${token}`;
 
     try {
-      await this.mailerService.sendMail({
-        to: dados.email,
-        subject: 'Redefinição de Senha - Mini Kanban',
-        template: './reset-password',
-        context: { name: usuario.name, link },
+      await this.emailService.enviarRedefinicaoSenha({
+        email: dados.email,
+        nome: usuario.name,
+        link,
       });
     } catch (erro) {
       this.logger.error('Não foi possível enviar o e-mail de redefinição de senha.', erro);
