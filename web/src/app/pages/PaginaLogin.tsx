@@ -104,7 +104,7 @@ export default function PaginaLogin() {
               Mini Kanban
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-              {login ? 'Entre na sua conta para continuar' : 'Crie sua conta gratuitamente'}
+              {login ? 'Gerencie suas tarefas de forma simples e rápida' : 'Crie sua conta gratuitamente'}
             </p>
           </div>
 
