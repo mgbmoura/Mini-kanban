@@ -1,5 +1,6 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { UsuariosService } from '../usuarios/usuarios.service';
 import { CriarUsuarioDto } from '../usuarios/dto/criar-usuario.dto';
 import { AutenticacaoService } from './autenticacao.service';
@@ -8,6 +9,7 @@ import { EsqueciSenhaDto } from './dto/esqueci-senha.dto';
 import { RedefinirSenhaDto } from './dto/redefinir-senha.dto';
 
 @ApiTags('Auth')
+@Throttle({ default: { limit: 5, ttl: 60000 } })
 @Controller('auth')
 export class AutenticacaoController {
   constructor(

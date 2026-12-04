@@ -6,6 +6,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 async function iniciarAplicacao() {
   const aplicativo = await NestFactory.create(AppModule);
 
+  aplicativo.getHttpAdapter().getInstance().set('trust proxy', 1);
   aplicativo.enableShutdownHooks();
 
   const origensPermitidas = (
