@@ -18,6 +18,6 @@ describe('App', () => {
       </ProvedorTema>,
     );
 
-    expect(await screen.findByText('Entre na sua conta para continuar')).toBeInTheDocument();
+    expect(await screen.findByText('Gerencie suas tarefas de forma simples e rápida')).toBeInTheDocument();
   });
 });
